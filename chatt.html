@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>for faazuv </title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:#ffc0df;
+}
+
+/* PAGE SYSTEM */
+.page{
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+position:absolute;
+top:0;
+left:0;
+transition:0.6s;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+}
+
+/* FIRST PAGE */
+.love-box{
+background:white;
+padding:50px 40px;
+border-radius:25px;
+text-align:center;
+width:85%;
+max-width:520px;
+box-shadow:0 15px 40px rgba(0,0,0,0.15);
+position:relative;
+overflow:hidden;
+}
+
+.love-box h1{
+font-family:'Great Vibes',cursive;
+font-size:52px;
+color:#ff2f92;
+margin-bottom:15px;
+}
+
+.bold-text{
+font-weight:700;
+font-size:20px;
+color:#ff4da6;
+margin-bottom:25px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:#ff4da6;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* FLOATING HEARTS ONLY PAGE 1 */
+.heart{
+position:absolute;
+color:#ff69b4;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* GAME PAGE */
+#game{
+position:relative;
+width:100%;
+height:80vh;
+background:#ffd6eb;
+overflow:hidden;
+}
+
+#bucket{
+position:absolute;
+bottom:10px;
+left:50%;
+transform:translateX(-50%);
+font-size:40px;
+}
+
+.falling-heart{
+position:absolute;
+font-size:28px;
+}
+
+#counter{
+font-size:22px;
+font-weight:600;
+color:#ff2f92;
+margin-bottom:15px;
+}
+
+/* APOLOGY PAGE */
+.apology{
+background:#ffd6eb;
+text-align:center;
+padding:20px;
+}
+
+.apology h2{
+font-family:'Great Vibes',cursive;
+font-size:40px;
+color:#ff2f92;
+margin-bottom:20px;
+}
+
+.apology p{
+max-width:500px;
+margin:auto;
+margin-bottom:20px;
+}
+
+/* LAST PAGE */
+.last-page{
+background:url('massil.jpeg') no-repeat center center;
+background-size:contain;
+background-color:#ffc0df;
+}
+
+.final-box{
+background:rgba(255,255,255,0.75);
+backdrop-filter:blur(6px);
+padding:40px;
+border-radius:25px;
+text-align:center;
+max-width:520px;
+}
+
+.final-box h2{
+font-family:'Great Vibes',cursive;
+font-size:42px;
+color:#ff2f92;
+margin-bottom:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="musicc.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+<div class="love-box">
+<h1>Hello Faazna, my love💗</h1>
+<div class="bold-text">I made something for you with all my heart. I really hope you like it. 💗 ✨</div>
+<button onclick="startMusic(); showPage('page2')">Please Click here boo 💕</button>
+</div>
+</div>
+
+<!-- PAGE 2 GAME -->
+<div class="page hidden" id="page2">
+<div id="counter">Hearts Caught: 0 / 5 💗</div>
+<div id="game">
+<div id="bucket">🧺</div>
+</div>
+</div>
+
+<!-- PAGE 3 APOLOGY -->
+<div class="page hidden apology" id="page3">
+<h2>I'm really sorry 💗</h2>
+<p>
+i have always loved you with all my heart, and i always will. it was always you and it will always be you. you were my everthhing, and you always will be.
+i am truly sorry for what happened yesterday. maybe you got scared, and for that apologize from my heart. seeing you in pain broke me completly that i have been restless the whole day. my chest feels heavy since morning, and i haven’t been able to stop thinking about you.
+i hope you are okay now. please forgive me, faaz. you have meant the world to me, always. I am sorry for what we went through.
+Please give me another chance to make things right. please come back. i’m really not okay without you. i can’t focus on anything, and nothing feels the same. if you can, please unblock me and just talk to me once.
+i’m truly sorry for everything that happened. if i hurt you or scared you, i never meant to. seeing you in pain hurt me more than i can explain, and i’ve been carrying that guilt in my heart.
+Will you please unblock and talk to me once? 
+</p>
+<div style="position:relative;width:200px;height:100px;margin:auto;">
+<button onclick="showPage('page4')">Yes 💕</button>
+<button id="noBtn" style="position:absolute;">No</button>
+</div>
+</div>
+
+<!-- PAGE 4 FINAL -->
+<div class="page hidden last-page" id="page4">
+<div class="final-box">
+<h2>I love you zuv 💗</h2>
+<p>
+
+i’m not here to force you or pressure you. i just want you to know that i care about you deeply, and i always will. you were never just anyone to me. you meant everything.
+whether it takes days, months, or even years, my feelings won’t change. i’ll be here with patience and love, hoping one day you’ll talk to me again.No matter what happens, I'll always wait for you and always be yours.
+You are my heart, my peace, my everything.
+</p>
+</div>
+</div>
+
+<script>
+
+/* PAGE NAVIGATION */
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+
+/* MUSIC */
+function startMusic(){
+document.getElementById('bgMusic').play();
+}
+
+/* FLOATING HEARTS ONLY ON FIRST PAGE */
+const page1=document.getElementById("page1");
+
+setInterval(()=>{
+if(!page1.classList.contains("hidden")){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💗";
+heart.style.left=Math.random()*100+"%";
+heart.style.animationDuration=3+Math.random()*3+"s";
+page1.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+}
+},500);
+
+/* GAME LOGIC */
+let caught=0;
+const game=document.getElementById("game");
+const bucket=document.getElementById("bucket");
+const counter=document.getElementById("counter");
+
+document.addEventListener("mousemove",e=>{
+bucket.style.left=e.pageX-20+"px";
+});
+
+function dropHeart(){
+let h=document.createElement("div");
+h.className="falling-heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*90+"%";
+h.style.top="0px";
+game.appendChild(h);
+
+let fall=setInterval(()=>{
+h.style.top=(h.offsetTop+5)+"px";
+
+if(h.offsetTop>game.clientHeight-60 &&
+h.offsetLeft>bucket.offsetLeft-20 &&
+h.offsetLeft<bucket.offsetLeft+50){
+caught++;
+counter.innerHTML="Hearts Caught: "+caught+" / 5 💗";
+h.remove();
+clearInterval(fall);
+
+if(caught>=5){
+setTimeout(()=>showPage("page3"),800);
+}
+}
+
+if(h.offsetTop>game.clientHeight){
+h.remove();
+clearInterval(fall);
+}
+},30);
+}
+
+setInterval(dropHeart,1000);
+
+/* MOVING NO BUTTON */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+noBtn.style.left=Math.random()*150+"px";
+noBtn.style.top=Math.random()*60+"px";
+});
+
+</script>
+
+</body>
+</html>
